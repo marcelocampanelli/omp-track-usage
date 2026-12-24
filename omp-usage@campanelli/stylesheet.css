@@ -198,3 +198,117 @@
     margin-top: 6px;
     color: #e01b24;
 }
+
+.omp-tabs {
+    spacing: 4px;
+}
+
+.omp-tab {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background-color: transparent;
+    font-weight: 600;
+}
+
+.omp-tab:checked {
+    background-color: rgba(128, 128, 128, 0.22);
+}
+
+.omp-periods {
+    spacing: 2px;
+}
+
+.omp-period {
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    background-color: transparent;
+}
+
+.omp-period:checked {
+    background-color: rgba(128, 128, 128, 0.22);
+    font-weight: 700;
+}
+
+.omp-kpis {
+    spacing: 12px;
+}
+
+.omp-kpi {
+    spacing: 2px;
+}
+
+.omp-kpi-value {
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+.omp-kpi-label {
+    font-size: 0.85em;
+    opacity: 0.72;
+}
+
+.omp-chart {
+    height: 48px;
+    spacing: 2px;
+}
+
+.omp-chart-bar {
+    min-width: 3px;
+    border-radius: 2px;
+    background-color: -st-accent-color;
+}
+
+.omp-list-row {
+    spacing: 8px;
+}
+
+.omp-num {
+    font-feature-settings: "tnum";
+    text-align: right;
+}
+
+.omp-share-track {
+    height: 4px;
+    border-radius: 2px;
+    background-color: rgba(128, 128, 128, 0.28);
+}
+
+.omp-share-fill {
+    height: 4px;
+    border-radius: 2px;
+    background-color: -st-accent-color;
+}
+
+.omp-expander {
+    padding: 2px 4px;
+    border-radius: 6px;
+}
+
+.omp-details {
+    spacing: 3px;
+    padding: 4px 8px;
+}
+
+.omp-banner {
+    spacing: 6px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background-color: rgba(128, 128, 128, 0.18);
+}
+
+.omp-status-icon {
+    icon-size: 12px;
+}
+
+.omp-text-ok {
+    color: #78e9ab;
+}
+
+.omp-text-warning {
+    color: #ffc252;
+}
+
+.omp-text-critical {
+    color: #ff938c;
+}

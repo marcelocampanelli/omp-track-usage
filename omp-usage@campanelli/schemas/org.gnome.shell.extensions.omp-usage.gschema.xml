@@ -40,5 +40,60 @@
       <default>'{}'</default>
       <summary>Internal alert state</summary>
     </key>
+    <key name="show-subscriptions" type="b">
+      <default>true</default>
+      <summary>Show subscription usage in the top bar</summary>
+    </key>
+    <key name="show-panel-tokens" type="b">
+      <default>false</default>
+      <summary>Show total token indicator in the top bar</summary>
+    </key>
+    <key name="show-panel-cost" type="b">
+      <default>false</default>
+      <summary>Show estimated cost indicator in the top bar</summary>
+    </key>
+    <key name="panel-metric-style" type="s">
+      <choices>
+        <choice value="icon"/>
+        <choice value="text"/>
+      </choices>
+      <default>'icon'</default>
+      <summary>Style of the token indicator in the top bar</summary>
+    </key>
+    <key name="compact-numbers" type="b">
+      <default>true</default>
+      <summary>Format large numbers compactly (e.g. 12.5M)</summary>
+    </key>
+    <key name="hide-account-ids" type="b">
+      <default>false</default>
+      <summary>Hide account identifiers in the pop-up, dialogs and notifications</summary>
+    </key>
+    <key name="analytics-enabled" type="b">
+      <default>true</default>
+      <summary>Collect usage statistics from the local omp database</summary>
+    </key>
+    <key name="analytics-period" type="s">
+      <choices>
+        <choice value="24h"/>
+        <choice value="7d"/>
+        <choice value="30d"/>
+        <choice value="all"/>
+      </choices>
+      <default>'7d'</default>
+      <summary>Default analytics period</summary>
+    </key>
+    <key name="analytics-interval" type="i">
+      <range min="60" max="3600"/>
+      <default>300</default>
+      <summary>Statistics update interval in seconds</summary>
+    </key>
+    <key name="show-model-breakdown" type="b">
+      <default>true</default>
+      <summary>Show the breakdown by model in analytics</summary>
+    </key>
+    <key name="hidden-providers" type="as">
+      <default>[]</default>
+      <summary>Providers hidden in usage lists</summary>
+    </key>
   </schema>
 </schemalist>

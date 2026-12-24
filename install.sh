@@ -15,7 +15,7 @@ done
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 
-gnome-extensions pack --force --quiet --extra-source=lib --extra-source=icons --out-dir="$out" "$source_dir"
+gnome-extensions pack --force --quiet --extra-source=lib --extra-source=icons --extra-source=stylesheet-light.css --out-dir="$out" "$source_dir"
 gnome-extensions install --force "$out/$uuid.shell-extension.zip"
 
 data_home="${XDG_DATA_HOME:-$HOME/.local/share}"

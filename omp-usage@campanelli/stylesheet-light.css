@@ -1,0 +1,36 @@
+@import url("stylesheet.css");
+
+/* Light Shell theme semantic text colors. */
+
+.omp-text-ok {
+    color: #007c3d;
+}
+
+.omp-text-warning {
+    color: #905400;
+}
+
+.omp-text-critical {
+    color: #c30000;
+}
+
+.omp-warning,
+.omp-sev-warning.omp-limit-usage,
+.omp-expiring .omp-dim {
+    color: #905400;
+}
+
+.omp-critical,
+.omp-sev-critical.omp-limit-usage,
+.omp-dialog-warning,
+.omp-error {
+    color: #c30000;
+}
+
+.omp-fill-warning {
+    background-color: #b58300;
+}
+
+.omp-fill-critical {
+    background-color: #c30000;
+}
