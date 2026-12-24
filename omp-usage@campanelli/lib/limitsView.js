@@ -438,6 +438,17 @@ export class LimitsView {
         }
 
         for (const limit of limits) {
+            details.add_child(makeLabel(windowLabel(t, limit), 'omp-limit-name'));
+            const fraction = usedFraction(limit.amount);
+            const used = fraction === null ? null : Math.round(fraction * 100);
+            if (used === null) {
+                details.add_child(makeLabel(t('noData'), 'omp-dim'));
+            } else {
+                let usageText = t('usedLeft', {used, left: Math.max(0, 100 - used)});
+                if (limit.status === 'exhausted' && used < 100)
+                    usageText += ` · ${t('exhausted')}`;
+                details.add_child(makeLabel(usageText, 'omp-dim'));
+            }
             const resetsAt = parseTimeValue(limit.window?.resetsAt);
             if (resetsAt !== null) {
                 const resetLabel = makeLabel('', 'omp-dim');
@@ -459,9 +470,6 @@ export class LimitsView {
             const amountText = formatAmount(limit.amount);
             if (amountText)
                 details.add_child(makeLabel(amountText, 'omp-dim'));
-
-            if (limit.status === 'exhausted' && usedFraction(limit.amount) < 1)
-                details.add_child(makeLabel(t('exhausted'), 'omp-dim'));
 
             for (const note of limit.notes ?? [])
                 details.add_child(makeWrapLabel(String(note), 'omp-dim omp-note'));

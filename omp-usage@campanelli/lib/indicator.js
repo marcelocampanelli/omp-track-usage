@@ -23,6 +23,7 @@ const RERENDER_KEYS = [
     'compact-numbers',
     'show-model-breakdown',
     'hidden-providers',
+    'hide-account-ids',
     'analytics-enabled',
     'analytics-interval',
 ];

@@ -290,6 +290,10 @@
     padding: 4px 8px;
 }
 
+.omp-details .omp-wrap {
+    width: 340px;
+}
+
 .omp-banner {
     spacing: 6px;
     padding: 6px 8px;

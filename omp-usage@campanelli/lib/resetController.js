@@ -148,6 +148,9 @@ export class ResetController {
                 this._notify(t('resetNotConfirmed'), result.message || t('resetNoMessage'), 'high');
         }
 
+        if (this._stopped)
+            return;
+
         try {
             await ompClient.invalidate(ompPath);
         } catch {
