@@ -11,7 +11,8 @@ const MAX_INTERVAL = 3600;
 const STALE_FLOOR_MS = 600000;
 
 export function cacheFilePath() {
-    return GLib.build_filenamev([GLib.get_user_cache_dir(), CACHE_DIR, CACHE_NAME]);
+    const base = GLib.getenv('XDG_CACHE_HOME') || GLib.get_user_cache_dir();
+    return GLib.build_filenamev([base, CACHE_DIR, CACHE_NAME]);
 }
 
 function makeError(message, code) {
@@ -43,10 +44,36 @@ function isCancelled(error) {
         error.code === 19;
 }
 
+function finiteNumber(value) {
+    return typeof value === 'number' && Number.isFinite(value);
+}
+
 function validSnapshot(snapshot) {
-    return !!snapshot && typeof snapshot === 'object' && snapshot.v === 1 &&
-        Array.isArray(snapshot.rows) && Array.isArray(snapshot.hours) &&
-        Array.isArray(snapshot.days) && Array.isArray(snapshot.months);
+    if (!snapshot || typeof snapshot !== 'object' || snapshot.v !== 1 ||
+        !finiteNumber(snapshot.now) ||
+        !(snapshot.first === null || finiteNumber(snapshot.first)) ||
+        !Array.isArray(snapshot.rows) || !Array.isArray(snapshot.hours) ||
+        !Array.isArray(snapshot.days) || !Array.isArray(snapshot.months))
+        return false;
+
+    for (const row of snapshot.rows) {
+        if (!Array.isArray(row) || row.length !== 12 ||
+            typeof row[0] !== 'string' || typeof row[1] !== 'string' || typeof row[2] !== 'string')
+            return false;
+        for (let i = 3; i < 12; i++) {
+            if (!finiteNumber(row[i]))
+                return false;
+        }
+    }
+    for (const [key, stringKey] of [['hours', false], ['days', true], ['months', true]]) {
+        for (const entry of snapshot[key]) {
+            if (!Array.isArray(entry) || entry.length !== 2 || !finiteNumber(entry[1]))
+                return false;
+            if (stringKey ? typeof entry[0] !== 'string' : !finiteNumber(entry[0]))
+                return false;
+        }
+    }
+    return true;
 }
 
 export class AnalyticsService {

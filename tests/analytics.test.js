@@ -12,6 +12,9 @@ const HERE = GLib.path_get_dirname(GLib.filename_from_uri(import.meta.url)[0]);
 const FIXTURES = GLib.build_filenamev([HERE, 'fixtures']);
 const FAKE_OMP = GLib.build_filenamev([HERE, 'fake-omp']);
 const TMP_ROOT = GLib.dir_make_tmp('omp-usage-test-XXXXXX');
+const TEST_CACHE_HOME = GLib.build_filenamev([TMP_ROOT, 'cache-home']);
+GLib.mkdir_with_parents(TEST_CACHE_HOME, 0o700);
+GLib.setenv('XDG_CACHE_HOME', TEST_CACHE_HOME, true);
 
 function readText(path) {
     const [ok, bytes] = GLib.file_get_contents(path);
@@ -677,23 +680,36 @@ test('service: ignores invalid cache and reports stats-missing without a databas
     const savedXdg = GLib.getenv('XDG_DATA_HOME');
     const data = makeDataDir('service-missing', {withDb: false});
     setEnv('XDG_DATA_HOME', data.base);
-    writeText(originalCachePath, '{not json');
-    const settings = new FakeSettings();
-    const service = new AnalyticsService({settings, onChange: () => {}});
+    const badCaches = [
+        '{not json',
+        JSON.stringify({
+            version: 1,
+            at: 1,
+            snapshot: {v: 1, now: 1, first: null, rows: [null], hours: [1], days: [], months: []},
+        }),
+    ];
     try {
-        await withMode(null, async () => {
-            service.start();
-            await waitFor(() => {
-                const state = service.state;
-                return !state.loading && state.error !== null;
-            });
-            const state = service.state;
-            eq(state.snapshot, null);
-            eq(state.error.code, 'stats-missing');
-            eq(state.stale, false);
-        });
+        for (const bad of badCaches) {
+            writeText(originalCachePath, bad);
+            const settings = new FakeSettings();
+            const service = new AnalyticsService({settings, onChange: () => {}});
+            try {
+                await withMode(null, async () => {
+                    service.start();
+                    await waitFor(() => {
+                        const state = service.state;
+                        return !state.loading && state.error !== null;
+                    });
+                    const state = service.state;
+                    eq(state.snapshot, null);
+                    eq(state.error.code, 'stats-missing');
+                    eq(state.stale, false);
+                });
+            } finally {
+                service.stop();
+            }
+        }
     } finally {
-        service.stop();
         setEnv('XDG_DATA_HOME', savedXdg);
     }
 });
