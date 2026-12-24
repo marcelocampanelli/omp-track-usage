@@ -54,7 +54,7 @@ if [[ "${1:-}" == "usage" ]]; then
             exit 0
             ;;
         slow)
-            sleep 10
+            IFS= read -r -t 10 < /dev/zero || true
             cat "$dir/fixtures/usage.json"
             exit 0
             ;;
@@ -67,7 +67,7 @@ fi
 
 if [[ "${1:-}" == "stats" ]]; then
     if [[ "$mode" == "slow" ]]; then
-        sleep 10 >/dev/null 2>&1
+        IFS= read -r -t 10 < /dev/zero || true
     fi
     case "$mode" in
         statsfail|syncfail)
@@ -83,7 +83,7 @@ fi
 
 if [[ "${1:-}" == "read" ]]; then
     if [[ "$mode" == "slow" ]]; then
-        sleep 10 >/dev/null 2>&1
+        IFS= read -r -t 10 < /dev/zero || true
     fi
     case "$mode" in
         statsfail)

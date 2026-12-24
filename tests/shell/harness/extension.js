@@ -124,6 +124,9 @@ export default class OmpUsageHarnessExtension extends Extension {
         await sleep(200);
         await manager._callExtensionEnable(TARGET);
         await sleep(500);
+        // Leave the extension disabled so no fetch survives shell termination.
+        await manager._callExtensionDisable(TARGET);
+        await sleep(400);
 
         global.context.terminate();
     }
