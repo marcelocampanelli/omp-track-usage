@@ -83,6 +83,14 @@ for pair in "$@"; do
         export HARNESS_TAB="$val"
         continue
     fi
+    if [[ "$key" == "expand" ]]; then
+        export HARNESS_EXPAND="$val"
+        continue
+    fi
+    if [[ "$key" == "period" ]]; then
+        export HARNESS_PERIOD="$val"
+        continue
+    fi
     gsettings set org.gnome.shell.extensions.omp-usage "$key" "$val"
 done
 

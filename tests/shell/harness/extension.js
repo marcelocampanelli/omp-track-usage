@@ -114,6 +114,33 @@ export default class OmpUsageHarnessExtension extends Extension {
             }
         }
 
+        const period = GLib.getenv('HARNESS_PERIOD');
+        if (period) {
+            const button = findByFocusKey(indicator.menu.actor, `period:${period}`);
+            if (button) {
+                try {
+                    button.checked = true;
+                    button.emit('clicked', button);
+                } catch {
+                    // ignore
+                }
+                await sleep(300);
+            }
+        }
+
+        const expandKey = GLib.getenv('HARNESS_EXPAND');
+        if (expandKey) {
+            const button = findByFocusKey(indicator.menu.actor, expandKey);
+            if (button) {
+                try {
+                    button.emit('clicked', button);
+                } catch {
+                    // ignore
+                }
+                await sleep(300);
+            }
+        }
+
         await this._screenshot(shotPath);
 
         indicator.menu.close();
