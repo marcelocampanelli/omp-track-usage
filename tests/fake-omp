@@ -2,6 +2,7 @@
 # Fake omp CLI for extension verification. Never touches real credentials.
 # Logs every invocation to $FAKE_OMP_LOG. FAKE_OMP_MODE selects behaviours:
 # ok (default) | fail | badjson | empty | high | slow
+# stats: statsfail | statsempty | statsunsupported | syncfail
 set -u
 
 log="${FAKE_OMP_LOG:-/dev/null}"
@@ -59,6 +60,51 @@ if [[ "${1:-}" == "usage" ]]; then
             ;;
         *)
             cat "$dir/fixtures/usage.json"
+            exit 0
+            ;;
+    esac
+fi
+
+if [[ "${1:-}" == "stats" ]]; then
+    if [[ "$mode" == "slow" ]]; then
+        sleep 10 >/dev/null 2>&1
+    fi
+    case "$mode" in
+        statsfail|syncfail)
+            echo "fake stats failure" >&2
+            exit 1
+            ;;
+        *)
+            echo '{}'
+            exit 0
+            ;;
+    esac
+fi
+
+if [[ "${1:-}" == "read" ]]; then
+    if [[ "$mode" == "slow" ]]; then
+        sleep 10 >/dev/null 2>&1
+    fi
+    case "$mode" in
+        statsfail)
+            echo "fake read failure" >&2
+            exit 1
+            ;;
+        statsunsupported)
+            echo "no such table: message_rollup" >&2
+            exit 1
+            ;;
+        statsempty)
+            cat <<'EOF'
+| a | b | c |
+| --- | --- | --- |
+| 7B2276223A312C226E6F77223A3137393831 | 34323430303030302C226669727374223A6E | 756C6C2C22726F7773223A5B5D2C22686F75 |
+| 7273223A5B5D2C2264617973223A5B5D2C22 | 6D6F6E746873223A5B5D7D               |                                      |
+EOF
+            exit 0
+            ;;
+        *)
+            cat "$dir/fixtures/stats-read.txt"
             exit 0
             ;;
     esac

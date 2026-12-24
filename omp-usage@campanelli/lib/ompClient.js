@@ -2,6 +2,7 @@
 
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
+import {decodeSnapshot, snapshotSql} from './analyticsQuery.js';
 
 const ANSI_RE = /\u001b\[[0-9;?]*[ -/]*[@-~]/g;
 
@@ -82,10 +83,22 @@ function run(argv, {timeoutSeconds = 0, cancellable = null} = {}) {
             });
         }
 
+        let cancelId = 0;
+        if (cancellable) {
+            if (cancellable.is_cancelled())
+                proc.force_exit();
+            else
+                cancelId = cancellable.connect(() => proc.force_exit());
+        }
+
         proc.communicate_utf8_async(null, cancellable, (p, res) => {
             if (timerId) {
                 GLib.source_remove(timerId);
                 timerId = 0;
+            }
+            if (cancelId) {
+                cancellable.disconnect(cancelId);
+                cancelId = 0;
             }
             try {
                 const [, stdout, stderr] = p.communicate_utf8_finish(res);
@@ -123,6 +136,38 @@ function parseJson(stdout) {
 function failure(result, fallback) {
     const detail = (result.stderr || result.stdout || '').trim() || fallback;
     return makeError(detail, 'omp-failed');
+}
+
+export function statsDbPath() {
+    const xdgDataHome = GLib.getenv('XDG_DATA_HOME');
+    if (xdgDataHome) {
+        const dir = GLib.build_filenamev([xdgDataHome, 'omp']);
+        if (GLib.file_test(dir, GLib.FileTest.IS_DIR))
+            return GLib.build_filenamev([dir, 'stats.db']);
+    }
+    const configDir = GLib.getenv('PI_CONFIG_DIR') || '.omp';
+    return GLib.build_filenamev([GLib.get_home_dir(), configDir, 'stats.db']);
+}
+
+export async function syncStats(configuredPath, cancellable = null) {
+    const omp = resolveOmp(configuredPath);
+    const result = await run([omp, 'stats', '--json'], {timeoutSeconds: 120, cancellable});
+    if (!result.ok)
+        throw failure(result, 'omp stats failed');
+}
+
+export async function readStats(configuredPath, dbPath, cancellable = null) {
+    const omp = resolveOmp(configuredPath);
+    const sql = snapshotSql(Date.now());
+    const target = `${dbPath}?q=${encodeURIComponent(sql)}`;
+    const result = await run([omp, 'read', target], {timeoutSeconds: 30, cancellable});
+    if (!result.ok) {
+        const text = `${result.stderr ?? ''}\n${result.stdout ?? ''}`;
+        if (/no such (table|column)|syntax error/i.test(text))
+            throw makeError(text.trim() || 'unsupported statistics format', 'stats-unsupported');
+        throw failure(result, 'omp read failed');
+    }
+    return decodeSnapshot(result.stdout);
 }
 
 export async function fetchUsage(configuredPath, cancellable = null) {
