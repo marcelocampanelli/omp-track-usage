@@ -6,6 +6,8 @@ Extensão do GNOME Shell 50 para acompanhar o consumo do OMP (`omp`) na barra su
 
 O `omp-track-usage` integra o CLI do OMP ao GNOME Shell sem armazenar credenciais: consulta `omp usage --json`, exibe o percentual de uso dos provedores na barra superior e oferece um menu com detalhes por conta, janelas de cota, resets salvos e preferências. A extensão não substitui o `omp`; ela apenas lê os dados que o CLI já fornece.
 
+![Barra superior e menu do OMP Usage com uso por provedor, janelas de cota e resets salvos](pictures/1.png)
+
 ## Recursos
 
 - **Barra superior**: ícone e percentual da janela atual (5h) de cada provedor reportado pelo `omp` (Claude, Codex, Go e demais provedores), com cor de aviso a partir de 80% e crítica a partir de 95%. Provedores personalizados sem ícone mapeado usam um ícone genérico.
