@@ -4,23 +4,29 @@ Extensão do GNOME Shell 50 para acompanhar o consumo do OMP (`omp`) na barra su
 
 ## Sobre o projeto
 
-O `omp-track-usage` integra o CLI do OMP ao GNOME Shell sem armazenar credenciais: consulta `omp usage --json`, exibe o percentual de uso dos provedores na barra superior e oferece um menu com detalhes por conta, janelas de cota, resets salvos e preferências. A extensão não substitui o `omp`; ela apenas lê os dados que o CLI já fornece.
+O `omp-track-usage` integra o CLI do OMP ao GNOME Shell sem armazenar credenciais: exibe o percentual de uso dos provedores na barra superior, oferece um menu com **Visão geral**, **Limites** e **Análise**, e lê estatísticas locais de tokens e custo equivalente em API. A extensão não substitui o `omp`; ela apenas lê os dados que o CLI já fornece.
 
-![Barra superior e menu do OMP Usage com uso por provedor, janelas de cota e resets salvos](pictures/1.png)
+![Visão geral com tokens, custo estimado e consumo por provider](pictures/overview.png)
+
+| Limites (detalhes recolhíveis) | Análise por provider e modelo |
+| --- | --- |
+| ![Limites compactos com contas anonimizadas](pictures/limits-details.png) | ![Análise de tokens e custos por provider e modelo](pictures/analytics.png) |
 
 ## Recursos
 
-- **Barra superior**: ícone e percentual da janela atual (5h) de cada provedor reportado pelo `omp` (Claude, Codex, Go e demais provedores), com cor de aviso a partir de 80% e crítica a partir de 95%. Provedores personalizados sem ícone mapeado usam um ícone genérico.
-- **Menu**:
-  - janela atual (5h), semanal e mensal de cada conta, com barra de progresso, `% usado`, `% restante`, contagem regressiva para o reset e horário local do reset;
-  - plano, organização, idade dos dados por conta e capacidade por janela (`0.04/1 conta usada (0.96× restante)`);
-  - resets salvos: título, expiração, janelas que zera, botão **Usar reset…**;
-  - política por conta (`priority`, `reserve`, estado), contas sem dados de uso, credenciais desativadas e contas bloqueadas pela organização;
-  - rolagem quando o conteúdo passa de 70% da área útil da tela.
-- **Atualização**: a cada 60 s por padrão (configurável de 30 a 3600 s); o botão do cabeçalho força atualização (`omp usage invalidate` + nova consulta). Abrir o menu com dados com mais de 30 s também atualiza.
+- **Barra superior**: ícone e percentual da janela atual (5h) de cada provedor reportado pelo `omp` (Claude, Codex, Go e demais provedores), com ícone de aviso a partir de 80% e crítico a partir de 95%. Opcionalmente mostra o total de tokens e o custo equivalente em API de todo o período (ambos desligados por padrão; estilo ícone ou texto).
+- **Visão geral**: tokens, custo equivalente em API em USD (valor estimado, não é cobrança da assinatura), taxa de cache, requisições, gráfico compacto e resumo por provider, com período em 24h, 7d, 30d ou todo o período.
+- **Limites**:
+  - contas recolhíveis com janela atual (5h), semanal e mensal, barra de progresso, percentual, ícone semântico e contagem regressiva; detalhes expandem `% restante`, horário local do reset, plano, organização, idade dos dados, notas e política;
+  - resets salvos: título, expiração, janelas que zera e botão **Usar reset…**;
+  - capacidade por janela, contas sem dados de uso, credenciais desativadas e contas bloqueadas pela organização em seções recolhíveis;
+  - opção para ocultar identificadores das contas no pop-up, diálogos e notificações.
+- **Análise**: entrada, saída, leitura/escrita de cache, economia estimada pelo cache e detalhamento por provider e modelo com custos; modelos sem preço conhecido aparecem com `—` e não são contados como custo zero.
+- **Atualização**: limites a cada 60 s e estatísticas a cada 300 s por padrão (configuráveis); o botão do cabeçalho força a atualização de ambos. Abrir o menu atualiza dados com mais de 30 s (limites) ou 60 s (estatísticas).
 - **Notificações**: ao cruzar 80% e 95% de qualquer janela, e quando um reset salvo tem menos de 24 h para expirar.
 - **Usar reset salvo**: botão disponível somente quando o `omp` indica um reset utilizável. Mostra um diálogo de confirmação com conta, reset, expiração, janelas que serão zeradas, uso atual e aviso de que a ação é irreversível. Só então executa `omp usage reset <provedor>/<credencial>:<reset>`. Cancelar não gasta nada.
-- **Preferências**: intervalo de atualização, idioma (Sistema / English / Português), posição na barra superior (esquerda, centro ou direita), caminho do executável `omp` e ativar/desativar notificações.
+- **Preferências**: páginas **Aparência** (posição, indicadores da barra superior, estilo, números compactos, ocultar identificadores), **Análise** (habilitar, período padrão, intervalo, detalhamento por modelo, providers visíveis) e **Geral** (intervalo dos limites, idioma, caminho do `omp`, notificações).
+- **Privacidade**: o cache de estatísticas guarda apenas providers, modelos e totais, nunca e-mails, credenciais ou caminhos de projeto.
 
 ## Setup
 
@@ -56,9 +62,9 @@ O `omp-track-usage` integra o CLI do OMP ao GNOME Shell sem armazenar credenciai
    gnome-extensions info omp-usage@campanelli
    omp usage
    ```
-   A barra superior deve mostrar o logo de cada provedor com o percentual da janela atual (5h). Clique no indicador para abrir o menu de detalhes.
+   A barra superior deve mostrar o logo de cada provedor com o percentual da janela atual (5h). Clique no indicador para abrir o menu de detalhes. As estatísticas usam `omp stats --json` para sincronizar `~/.omp/stats.db` e leem o banco local via `omp read`; não há servidor HTTP nem acesso à rede.
 
-O `omp` é procurado em `~/.local/bin/omp`, `~/.bun/bin/omp` e no `PATH` (o `PATH` do GNOME Shell não inclui `~/.local/bin`). Se o executável estiver em outro lugar, informe o caminho completo em **Preferências**; a mesma tela permite ajustar o intervalo de atualização, o idioma e as notificações.
+O `omp` é procurado em `~/.local/bin/omp`, `~/.bun/bin/omp` e no `PATH` (o `PATH` do GNOME Shell não inclui `~/.local/bin`). Se o executável estiver em outro lugar, informe o caminho completo em **Preferências**; a mesma tela permite ajustar o intervalo de atualização, o idioma, a posição na barra, os indicadores de tokens/custo e o restante das opções.
 
 ### Se algo não aparecer
 
@@ -75,8 +81,15 @@ sudo apt install mutter-dev-bin gjs jq
 dbus-run-session -- gnome-shell --devkit --wayland
 ```
 
-Testes da lógica pura (sem GNOME Shell):
+Testes da lógica pura e do schema (sem GNOME Shell):
 
 ```bash
-gjs -m tests/model.test.js
+for t in tests/*.test.js; do gjs -m "$t"; done
+python3 tests/snapshot_sql_test.py
+```
+
+Teste visual headless (HOME e dconf temporários, sem tocar na sessão real):
+
+```bash
+tests/shell/run.sh light ok pictures/overview.png tab=overview
 ```
