@@ -106,7 +106,7 @@ export default class OmpUsageHarnessExtension extends Extension {
                     // non-toggle button
                 }
                 try {
-                    button.emit('clicked');
+                    button.emit('clicked', button);
                 } catch {
                     // ignore
                 }

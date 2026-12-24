@@ -38,7 +38,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
-mkdir -p "$tmp/home" "$tmp/config" "$tmp/data" "$tmp/cache" "$tmp/runtime"
+mkdir -p "$tmp/home" "$tmp/config" "$tmp/data" "$tmp/cache" "$tmp/runtime" "$tmp/data/omp"
+: > "$tmp/data/omp/stats.db"
 chmod 700 "$tmp/runtime"
 
 ext_dir="$tmp/data/gnome-shell/extensions"
