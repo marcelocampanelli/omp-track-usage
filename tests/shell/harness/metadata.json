@@ -1,0 +1,7 @@
+{
+  "uuid": "omp-usage-harness@campanelli",
+  "name": "OMP Usage Harness",
+  "description": "Headless screenshot and lifecycle harness for OMP Usage.",
+  "shell-version": ["50"],
+  "version": 1
+}
