@@ -1,0 +1,200 @@
+/* Colors use translucent values over inherited theme colors so both light and
+ * dark Shell themes stay readable. */
+
+.omp-panel-box {
+    spacing: 6px;
+}
+
+.omp-panel-labels {
+    spacing: 10px;
+}
+
+.omp-panel-item {
+    spacing: 4px;
+}
+
+.omp-panel-provider-icon {
+    icon-size: 16px;
+}
+
+.omp-panel-label {
+    font-weight: 600;
+}
+
+.omp-warning {
+    color: #e5a50a;
+}
+
+.omp-critical {
+    color: #e01b24;
+}
+
+.omp-menu-item {
+    padding: 0;
+}
+
+.omp-scroll {
+    width: 420px;
+}
+
+.omp-menu-content {
+    padding: 12px 14px;
+    spacing: 10px;
+}
+
+.omp-wrap {
+    width: 364px;
+}
+
+.omp-header {
+    spacing: 6px;
+}
+
+.omp-title {
+    font-weight: 700;
+    font-size: 1.05em;
+}
+
+.omp-dim {
+    opacity: 0.72;
+    font-size: 0.9em;
+}
+
+.omp-subhead {
+    font-weight: 700;
+    margin-top: 4px;
+    font-size: 0.92em;
+}
+
+.omp-provider {
+    spacing: 6px;
+    margin-top: 6px;
+}
+
+.omp-provider-name {
+    font-weight: 700;
+    font-size: 1.0em;
+}
+
+.omp-account {
+    spacing: 4px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background-color: rgba(128, 128, 128, 0.14);
+}
+
+.omp-account-name {
+    font-weight: 600;
+}
+
+.omp-limit {
+    spacing: 3px;
+    margin-top: 4px;
+}
+
+.omp-row {
+    spacing: 8px;
+}
+
+.omp-limit-name {
+    font-weight: 600;
+}
+
+.omp-limit-usage {
+    font-weight: 700;
+}
+
+.omp-sev-warning.omp-limit-usage {
+    color: #e5a50a;
+}
+
+.omp-sev-critical.omp-limit-usage {
+    color: #e01b24;
+}
+
+.omp-sev-unknown.omp-limit-usage {
+    opacity: 0.72;
+}
+
+.omp-bar-track {
+    width: 376px;
+    height: 6px;
+    border-radius: 3px;
+    background-color: rgba(128, 128, 128, 0.28);
+    margin: 2px 0;
+}
+
+.omp-bar-fill {
+    height: 6px;
+    border-radius: 3px;
+    background-color: #3584e4;
+}
+
+.omp-fill-ok {
+    background-color: #33a05a;
+}
+
+.omp-fill-warning {
+    background-color: #e5a50a;
+}
+
+.omp-fill-critical {
+    background-color: #e01b24;
+}
+
+.omp-fill-unknown {
+    background-color: rgba(128, 128, 128, 0.6);
+}
+
+.omp-credit {
+    spacing: 1px;
+    padding: 4px 6px;
+    border-radius: 8px;
+}
+
+.omp-credit-title {
+    font-weight: 600;
+}
+
+.omp-expiring {
+    background-color: rgba(229, 165, 10, 0.22);
+}
+
+.omp-expiring .omp-dim {
+    color: #e5a50a;
+    opacity: 1;
+}
+
+.omp-reset-button {
+    margin-top: 4px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background-color: rgba(128, 128, 128, 0.22);
+    font-weight: 600;
+}
+
+.omp-icon-button {
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.omp-icon-button:hover {
+    background-color: rgba(128, 128, 128, 0.22);
+}
+
+.omp-error {
+    padding: 6px 8px;
+    border-radius: 8px;
+    background-color: rgba(224, 27, 36, 0.18);
+    color: #e01b24;
+}
+
+.omp-empty {
+    padding: 8px 4px;
+}
+
+.omp-dialog-warning {
+    font-weight: 700;
+    margin-top: 6px;
+    color: #e01b24;
+}

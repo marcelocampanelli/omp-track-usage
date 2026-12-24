@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.omp-usage" path="/org/gnome/shell/extensions/omp-usage/">
+    <key name="refresh-interval" type="i">
+      <range min="30" max="3600"/>
+      <default>60</default>
+      <summary>Update interval in seconds</summary>
+    </key>
+    <key name="omp-path" type="s">
+      <default>''</default>
+      <summary>Path to the omp executable (empty = auto-detect)</summary>
+    </key>
+    <key name="language" type="s">
+      <choices>
+        <choice value="system"/>
+        <choice value="en"/>
+        <choice value="pt_BR"/>
+      </choices>
+      <default>'system'</default>
+      <summary>Interface language</summary>
+    </key>
+    <key name="panel-position" type="s">
+      <choices>
+        <choice value="left"/>
+        <choice value="center"/>
+        <choice value="right"/>
+      </choices>
+      <default>'right'</default>
+      <summary>Top bar section where the indicator is shown</summary>
+    </key>
+    <key name="notify-usage" type="b">
+      <default>true</default>
+      <summary>Notify at 80% and 95% usage</summary>
+    </key>
+    <key name="notify-reset-expiry" type="b">
+      <default>true</default>
+      <summary>Notify when a saved reset expires within 24 hours</summary>
+    </key>
+    <key name="notified-state" type="s">
+      <default>'{}'</default>
+      <summary>Internal alert state</summary>
+    </key>
+  </schema>
+</schemalist>

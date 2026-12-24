@@ -1,0 +1,9 @@
+{
+  "uuid": "omp-usage@campanelli",
+  "name": "OMP Usage",
+  "description": "Shows omp usage limits (5h, weekly, monthly), saved resets and capacity in the top bar, with alerts and reset spending.",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.omp-usage",
+  "url": "https://github.com/marcelocampanelli/omp-track-usage",
+  "version": 1
+}

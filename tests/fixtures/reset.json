@@ -1,0 +1,60 @@
+{
+  "generatedAt": 1798142232390,
+  "accounts": [
+    {
+      "provider": "openai-codex",
+      "credentialId": 2,
+      "email": "user@example.com",
+      "accountId": "bbbb0000-0000-4000-8000-000000000001",
+      "orgId": "bbbb0000-0000-4000-8000-000000000001",
+      "orgName": "plus",
+      "availableCount": 1,
+      "redeemableCount": 1,
+      "nextCreditId": null,
+      "soonestExpiry": "2026-12-26T04:53:00.466551Z",
+      "credits": [
+        {
+          "id": "codex-reset-test",
+          "title": "Full reset (Weekly + 5 hr)",
+          "status": "available",
+          "grantedAt": "2026-11-26T04:53:00.466551Z",
+          "expiresAt": "2026-12-26T04:53:00.466551Z"
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "credentialId": 1,
+      "email": "user@example.com",
+      "accountId": "aaaa0000-0000-4000-8000-000000000001",
+      "orgId": "aaaa0000-0000-4000-8000-000000000002",
+      "orgName": "user@example.com's Organization",
+      "availableCount": 1,
+      "redeemableCount": 1,
+      "nextCreditId": "full-reset-test",
+      "soonestExpiry": "2026-12-25T04:00:00.000Z",
+      "credits": [
+        {
+          "id": "full-reset-test",
+          "title": "One full limit reset (test)",
+          "program": "cedar_ember",
+          "status": "available",
+          "remainingCount": 1,
+          "usable": true,
+          "requiresLimit": false,
+          "clears": [
+            "anthropic:5h",
+            "anthropic:7d",
+            "anthropic:7d:fable",
+            "anthropic:reset:seven_day_oauth_apps",
+            "anthropic:reset:seven_day_cowork"
+          ],
+          "blocking": [],
+          "usedFractions": {"anthropic:5h": 0.04, "anthropic:7d": 0.01},
+          "grantedAt": "2026-12-21T19:00:00.000Z",
+          "expiresAt": "2026-12-25T04:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}

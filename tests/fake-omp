@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Fake omp CLI for extension verification. Never touches real credentials.
+# Logs every invocation to $FAKE_OMP_LOG. FAKE_OMP_MODE selects behaviours:
+# ok (default) | fail | badjson | empty | high | slow
+set -u
+
+log="${FAKE_OMP_LOG:-/dev/null}"
+dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+mode="${FAKE_OMP_MODE:-ok}"
+
+printf '%s\t%s\n' "$(date +%s%3N)" "$*" >> "$log"
+
+if [[ "${1:-}" == "usage" ]]; then
+    if [[ "${2:-}" == "invalidate" ]]; then
+        echo "Invalidated cached usage reports for all providers."
+        exit 0
+    fi
+
+    if [[ "${2:-}" == "reset" ]]; then
+        case " $* " in
+            *" --json "*)
+                case "$mode" in
+                    fail) echo "fake reset list failure" >&2; exit 1 ;;
+                    *) cat "$dir/fixtures/reset.json"; exit 0 ;;
+                esac
+                ;;
+        esac
+        # Spending a reset: record it via the log above and report success.
+        if [[ "$mode" == "fail" ]]; then
+            echo "fake reset failure for ${3:-}" >&2
+            exit 1
+        fi
+        echo "Reset applied for fake account (${3:-}) — the covered rate-limit window has been refreshed."
+        exit 0
+    fi
+
+    case "$mode" in
+        fail)
+            echo "fake omp failure" >&2
+            exit 1
+            ;;
+        badjson)
+            echo '{not json'
+            exit 0
+            ;;
+        empty)
+            echo '{"generatedAt":1,"reports":[],"accountsWithoutUsage":[],"disabledCredentials":[],"capacity":{}}'
+            exit 0
+            ;;
+        high)
+            jq '(.reports[].limits[].amount) |= (.usedFraction = 0.96 | .used = 96 | .remaining = 4 | .remainingFraction = 0.04)' \
+                "$dir/fixtures/usage.json"
+            exit 0
+            ;;
+        slow)
+            sleep 10
+            cat "$dir/fixtures/usage.json"
+            exit 0
+            ;;
+        *)
+            cat "$dir/fixtures/usage.json"
+            exit 0
+            ;;
+    esac
+fi
+
+echo "fake-omp: unsupported arguments: $*" >&2
+exit 2
