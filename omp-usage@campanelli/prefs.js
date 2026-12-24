@@ -73,7 +73,7 @@ export default class OmpUsagePreferences extends ExtensionPreferences {
         const combos = [];
 
         const addPage = titleKey => {
-            const page = new Adw.PreferencesPage();
+            const page = new Adw.PreferencesPage({title: t(titleKey)});
             window.add(page);
             pages.push({page, titleKey});
             return page;
