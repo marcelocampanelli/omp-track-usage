@@ -2,6 +2,7 @@
 // saved-reset expiry) and keeps the notified state in GSettings.
 
 import {
+    accountName,
     expiryAlerts,
     formatDate,
     formatDuration,
@@ -54,12 +55,22 @@ export class AlertController {
         return alert.label;
     }
 
+    _accountLabel(alert) {
+        const t = this._ctx.t;
+        const hidden = this._ctx.settings.get_boolean('hide-account-ids');
+        const source = alert.metadata ?? (alert.account ? {email: alert.account} : {});
+        return accountName(source, {
+            hidden,
+            fallback: t('accountN', {n: alert.credentialId ?? ''}),
+        });
+    }
+
     _notifyUsageAlert(alert, now) {
         const t = this._ctx.t;
         const provider = providerName(alert.provider);
         const windowText = this._alertWindowLabel(alert);
         const used = Math.round(alert.fraction * 100);
-        const account = alert.account ?? t('accountN', {n: alert.credentialId ?? ''});
+        const account = this._accountLabel(alert);
         const exhausted = alert.status === 'exhausted' || alert.fraction >= 1;
 
         const title = exhausted
@@ -84,7 +95,7 @@ export class AlertController {
 
     _notifyExpiryAlert(alert, now) {
         const t = this._ctx.t;
-        const account = alert.account ?? t('accountN', {n: alert.credentialId ?? ''});
+        const account = this._accountLabel(alert);
         const title = t('notifyExpiryTitle', {
             provider: providerName(alert.provider),
             duration: formatDuration(alert.expiresAt - now),

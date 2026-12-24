@@ -327,6 +327,19 @@ test('provider and account labels', () => {
     eq(model.accountLabel({}), null);
 });
 
+test('accountName: identifier order and hidden fallback', () => {
+    const fallback = 'Account 7';
+    eq(model.accountName({email: 'a@b.c', accountId: 'x', projectId: 'p'}, {fallback}), 'a@b.c');
+    eq(model.accountName({accountId: 'x', projectId: 'p'}, {fallback}), 'x');
+    eq(model.accountName({projectId: 'p'}, {fallback}), 'p');
+    eq(model.accountName({}, {fallback}), fallback);
+    eq(model.accountName(null, {fallback}), fallback);
+    eq(model.accountName({email: 'a@b.c', accountId: 'x'}, {hidden: true, fallback}), fallback);
+    eq(model.accountName({email: 'a@b.c'}, {hidden: true, fallback}), fallback);
+    eq(model.accountName({email: 'a@b.c'}), 'a@b.c');
+    eq(model.accountName({}), null);
+});
+
 test('parseNotifiedState tolerates invalid JSON', () => {
     eq(model.parseNotifiedState('not json'), {usage: {}, expiry: {}});
     eq(model.parseNotifiedState('{"usage":{"a":80}}'), {usage: {a: 80}, expiry: {}});
@@ -345,7 +358,7 @@ function iconFiles() {
     while ((info = enumerator.next_file(null)) !== null)
         names.push(info.get_name());
     enumerator.close(null);
-    return names.filter(name => name.endsWith('-symbolic.svg')).sort();
+    return names.filter(name => name.endsWith('-symbolic.svg') && !name.startsWith('metric-')).sort();
 }
 
 test('provider icons: every provider maps to an existing unique icon file', () => {

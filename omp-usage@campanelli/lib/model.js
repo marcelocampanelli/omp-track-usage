@@ -32,6 +32,16 @@ export function accountLabel(obj) {
     return obj.email ?? obj.accountId ?? obj.projectId ?? null;
 }
 
+// Display name for an account. With hidden=true the fallback is always used so
+// no identifier leaks into the pop-up, dialogs or notifications.
+export function accountName(obj, {hidden = false, fallback = null} = {}) {
+    if (hidden)
+        return fallback;
+    if (!obj || typeof obj !== 'object')
+        return fallback;
+    return obj.email ?? obj.accountId ?? obj.projectId ?? fallback;
+}
+
 function clampFraction(v) {
     return Math.max(0, Math.min(1, v));
 }
@@ -315,6 +325,7 @@ export function usageAlerts(data, previous = {}) {
                     provider,
                     credentialId,
                     account: metadata.email ?? metadata.accountId ?? null,
+                    metadata,
                     limitId: limit.id,
                     label: limit.label ?? limit.id,
                     windowId: limitWindowId(limit),
@@ -360,6 +371,7 @@ export function expiryAlerts(data, previous = {}, now = Date.now()) {
                 provider,
                 credentialId,
                 account: metadata.email ?? metadata.accountId ?? null,
+                metadata,
                 creditId: credit.id ?? null,
                 title: credit.title ?? null,
                 expiresAt: expires,

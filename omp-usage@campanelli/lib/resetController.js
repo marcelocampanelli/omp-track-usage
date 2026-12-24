@@ -4,6 +4,7 @@ import Gio from 'gi://Gio';
 
 import {windowLabel} from './i18n.js';
 import {
+    accountName,
     formatDate,
     formatDuration,
     pickCredit,
@@ -83,7 +84,11 @@ export class ResetController {
         }
 
         const now = Date.now();
-        const accountText = account.email ?? account.orgName ?? account.accountId ?? t('accountN', {n: account.credentialId ?? ''});
+        const hidden = this._ctx.settings.get_boolean('hide-account-ids');
+        const accountText = accountName(account, {
+            hidden,
+            fallback: t('accountN', {n: account.credentialId ?? ''}),
+        });
         const creditTitle = credit.title ? `${credit.title} (${credit.id})` : credit.id;
         const lines = [
             t('dialogAccount', {account: accountText}),
