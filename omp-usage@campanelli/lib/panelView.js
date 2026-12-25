@@ -105,7 +105,7 @@ export class PanelView {
                 statusIcon = 'dialog-warning-symbolic';
             }
             return {
-                text: iconFile ? pct : `${shortName(entry.provider)} ${pct}`,
+                text: `${shortName(entry.provider)} ${pct}`,
                 iconFile,
                 iconName: iconFile ? null : PROVIDER_FALLBACK_ICON,
                 showIcon: true,

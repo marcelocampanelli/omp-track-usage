@@ -14,7 +14,7 @@ O `omp-track-usage` integra o CLI do OMP ao GNOME Shell sem armazenar credenciai
 
 ## Recursos
 
-- **Barra superior**: ícone e percentual da janela atual (5h) de cada provedor reportado pelo `omp` (Claude, Codex, Go e demais provedores), com ícone de aviso a partir de 80% e crítico a partir de 95%. Opcionalmente mostra o total de tokens e o custo equivalente em API de todo o período (ambos desligados por padrão; estilo ícone ou texto).
+- **Barra superior**: ícone, nome e percentual da janela atual (5h) de cada provedor reportado pelo `omp` (Claude, Codex, Go e demais provedores), com ícone de aviso a partir de 80% e crítico a partir de 95%. Opcionalmente mostra o total de tokens e o custo equivalente em API de todo o período (ambos desligados por padrão; estilo ícone ou texto).
 - **Visão geral**: tokens, custo equivalente em API em USD (valor estimado, não é cobrança da assinatura), taxa de cache, requisições, gráfico compacto e resumo por provider, com período em 24h, 7d, 30d ou todo o período.
 - **Limites**:
   - contas recolhíveis com janela atual (5h), semanal e mensal, barra de progresso, percentual, ícone semântico e contagem regressiva; detalhes expandem `% restante`, horário local do reset, plano, organização, idade dos dados, notas e política;
