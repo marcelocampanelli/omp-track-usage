@@ -100,8 +100,20 @@
     font-weight: 600;
 }
 
+.omp-limit-status {
+    spacing: 4px;
+    min-width: 4.2em;
+}
+
 .omp-limit-usage {
     font-weight: 700;
+    font-feature-settings: "tnum";
+}
+
+.omp-limit-reset {
+    width: 5.6em;
+    text-align: right;
+    font-feature-settings: "tnum";
 }
 
 .omp-sev-warning.omp-limit-usage {

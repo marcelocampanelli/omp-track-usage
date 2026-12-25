@@ -129,7 +129,7 @@ export class LimitsView {
     _severityBox(level, text, extraClass = 'omp-limit-usage') {
         const box = new St.BoxLayout({
             orientation: Clutter.Orientation.HORIZONTAL,
-            style_class: 'omp-row',
+            style_class: 'omp-limit-status',
             x_expand: false,
         });
         if (level === 'warning' || level === 'critical') {
@@ -145,7 +145,7 @@ export class LimitsView {
             ? `${extraClass} omp-dim`
             : `${extraClass} omp-text-${level}`;
         const label = makeLabel(text, cls);
-        label.x_expand = false;
+        label.x_expand = true;
         label.x_align = Clutter.ActorAlign.END;
         box.add_child(label);
         return box;
@@ -368,9 +368,10 @@ export class LimitsView {
 
         const resetsAt = parseTimeValue(limit.window?.resetsAt);
         if (resetsAt !== null) {
-            const resetLabel = makeLabel('', 'omp-dim');
+            const resetLabel = makeLabel('', 'omp-dim omp-limit-reset');
             resetLabel.x_expand = false;
             resetLabel.x_align = Clutter.ActorAlign.END;
+            resetLabel.clutter_text.ellipsize = Pango.EllipsizeMode.END;
             row.add_child(resetLabel);
             this._timeUpdaters.push(nowMs => {
                 if (resetsAt <= nowMs)
@@ -379,8 +380,11 @@ export class LimitsView {
                     resetLabel.text = formatDuration(resetsAt - nowMs);
             });
         } else if (limit.window?.resetLabel) {
-            const resetLabel = makeLabel(t('resetLabel', {label: limit.window.resetLabel}), 'omp-dim');
+            const resetLabel = makeLabel(
+                t('resetLabel', {label: limit.window.resetLabel}), 'omp-dim omp-limit-reset');
             resetLabel.x_expand = false;
+            resetLabel.x_align = Clutter.ActorAlign.END;
+            resetLabel.clutter_text.ellipsize = Pango.EllipsizeMode.END;
             row.add_child(resetLabel);
         }
 
